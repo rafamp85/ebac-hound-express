@@ -1,0 +1,4 @@
+
+@mixin tablets {
+    @media screen and (max-width: 60rem) { @content }
+}

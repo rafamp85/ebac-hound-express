@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=add_call,contact_mail" />
+    <link rel="stylesheet" href="./scss/main.css">
+
+    <script src="js/functions.js" defer></script>
+    <title>Hound Express</title>
+</head>
+<body>
+    <header class="header">
+        <img src="./img/logo-Hound_Express-bg-white.png" alt="logo-hound" class="header__img">
+        <h1 class="header__title">Tu logística en otro nível</h1>
+        <nav class="header__nav">
+            <ul class="header__menu">
+                <li class="header__menu__item">Inicio</li>
+                <li class="header__menu__item">Registro de Guías</li>
+                <li class="header__menu__item">Estado General</li>
+                <li class="header__menu__item">Lista de Guías</li>
+                <li class="header__menu__item">Buscar Guías</li>
+                <li class="header__menu__item">Historial de Guías</li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <form class="form">
+            <ul class="form__items">
+                <div>
+                    <li>
+                        <input type="number" id="guide-number" placeholder="Número de guía">
+                    </li>
+                    <div id="error-guide" class="form__error"></div>
+                </div>
+                
+                <div>
+                    <li>
+                        <input type="text" id="origin" placeholder="Origen">
+                    </li>
+                    <div id="error-origin" class="form__error"></div>
+                </div>
+
+                <div>
+                    <li>
+                        <input type="text" id="destination" placeholder="Destino">
+                    </li>
+                    <div id="error-destination" class="form__error"></div>
+                </div>
+
+                <div>
+                   <li>
+                        <input type="text" id="recipient" placeholder="Destinatario">
+                    </li> 
+                    <div id="error-recipient" class="form__error"></div>
+                </div>
+
+                <div>
+                    <li>
+                        <input type="date" id="date" placeholder="Fecha de creación">
+                    </li>
+                    <div id="error-date" class="form__error"></div>
+                </div>
+
+                <div>
+                    <li class="form__selector">
+                        <label for="initialState" class="form__selector__label">Estado inicial</label>
+                        <select name="initialState" id="initialState" class="form__selector__options">
+                            <option value="pending">Pendiente</option>
+                            <option value="in_transit">En tránsito</option>
+                            <option value="delivered">Entregado</option>
+                        </select>
+                    </li>
+                </div>
+                
+                <li>
+                    <button type="submit" class="form__btn">Enviar</button>
+                </li>
+            </ul>
+        </form>
+
+        <section class="container">
+            <article class="container__general_state">
+                <h2>Panel estado general</h2>
+                <table class="container__general_state_table">
+                    <tr>
+                        <th>
+                            Número total de guías activas
+                        </th>
+                        <td id="active__total__guides">
+                            0
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            Guías en tránsito
+                        </th>
+                        <td id="transit__guides">
+                            0
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            Guías entregadas
+                        </th>
+                        <td id="delivered__guides">
+                            0
+                        </td>
+                    </tr>
+                </table>
+            </article>
+            <article class="container__list_guides">
+                <h2>Lista de guías</h2>
+                <table class="guide_data" border="1px">
+                    <tr>
+                        <th>Número de guía</th>
+                        <th>Destinatario</th>
+                        <th>Estado actual</th>
+                        <th>Origen</th>
+                        <th>Destino</th>
+                        <th>Fecha de la última actualización</th>
+                        <th>Edit</th>
+                    </tr>
+                    <tr>
+                    </tr>
+                </table>
+                <button class="container__list_guides_btn">Actualizar</button>
+            </article>
+        </section>
+    </main>
+    <footer class="footer">
+        <span>&copy; Hound Express. Todos los derechos reservados.</span>
+        <span class="material-symbols-outlined">
+            add_call
+            <small class="footer__item">+52(55) 4000 1920</small>
+        </span>
+        
+        <span class="material-symbols-outlined">
+            contact_mail
+            <small class="footer__item">sclientes1@hound-express.com</small>
+        </span>
+
+        <small class="footer__item">	801 Union Pacific Blvd STE 6, Laredo, TX 78045, USA</small>
+    </footer>
+</body>
+</html>
