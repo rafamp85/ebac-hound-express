@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 140" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">Hound Express</title>
+  <rect width="550" height="140" rx="12" fill="#ffffff"/>
+  <g fill="#091e3f">
+    <ellipse cx="78" cy="72" rx="44" ry="38"/>
+    <circle cx="128" cy="44" r="18"/>
+    <path d="M44 92c12 34 54 52 94 42 38-10 62-58 54-94-52 20-112 34-148 52z" opacity=".92"/>
+    <circle cx="95" cy="64" r="6" fill="#6ac6de"/>
+    <path d="M125 74c22 22 62 26 108 22" stroke="#6ac6de" stroke-width="8" stroke-linecap="round" fill="none"/>
+  </g>
+  <text x="205" y="68" fill="#091e3f" font-family="system-ui, Segoe UI, sans-serif" font-size="42" font-weight="700">
+    HOUND
+  </text>
+  <text x="205" y="108" fill="#6ac6de" font-family="system-ui, Segoe UI, sans-serif" font-size="42" font-weight="700">
+    EXPRESS
+  </text>
+</svg>
