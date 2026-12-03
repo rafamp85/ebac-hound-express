@@ -14,9 +14,6 @@ import GeneralState from "./general-state/components/GeneralState";
 function App() {
   return (
     <div className="hound-express">
-      {/* <Header />
-      <Home />
-      <Footer /> */}
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />

@@ -1,3 +1,5 @@
+@use './variables' as *;
+
 .header__title {
   display: flex;
   color: $darkColor;

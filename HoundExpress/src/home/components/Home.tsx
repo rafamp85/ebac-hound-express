@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import {useDispatch, useSelector} from "react-redux";
+import {addGuide, updateGuideStatus} from "../../redux/slices/guidesSlice.ts";
 
 const Home = () => {
 
@@ -8,18 +10,19 @@ const Home = () => {
     delivered: 'Entregado',
   };
 
+  const dispatch = useDispatch();
+  const guides = useSelector((state: any) => state.guides.guides);
+  const initialState = useSelector((state: any) => state.guides.status);
   const [isEditing, setIsEditing] = useState<boolean>(false);
-  
-  const [guides, setGuides] = useState<number>(0);
+
   const [origin, setOrigin] = useState<string>('');
   const [destination, setDestination] = useState<string>('');
   const [recipient, setRecipient] = useState<string>('');
   const [date, setDate] = useState<string>('');
-  const [initialState, setInitialState] = useState<string>('pending');
 
   useEffect(() => {
-    setGuides(guides > 0 ? (initialState === 'Entregado' ? 0 : 1) : 0);
-  }, [guides, initialState]);
+    dispatch(addGuide(guides > 0 ? (initialState === 'Entregado' ? 0 : 1) : 0));
+  }, [dispatch, initialState]);
 
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -33,12 +36,12 @@ const Home = () => {
     const initialState = initialStateObj[formData.get('initialState') as keyof typeof initialStateObj];
     
     if (guideNumber && origin && destination && recipient && date && initialState) {
-      setGuides(Number(guideNumber));
+      dispatch(addGuide(guideNumber));
       setOrigin(String(origin));
       setDestination(String(destination));
       setRecipient(String(recipient));
       setDate(String(date));
-      setInitialState(String(initialState));
+      dispatch(updateGuideStatus(initialState));
     }
 
     // Clear the form
@@ -47,6 +50,7 @@ const Home = () => {
 
   return (
     <main>
+      {/*** Formulario Envio ***/}
       <form className="form" onSubmit={handleSubmit}>
         <ul className="form__items">
           <div>
@@ -129,6 +133,7 @@ const Home = () => {
         </ul>
       </form>
 
+      {/*** Panel Estado General ***/}
       <section className="container">
         <article className="container__general_state">
           <h2>Panel estado general</h2>
@@ -155,6 +160,8 @@ const Home = () => {
             </tbody>
           </table>
         </article>
+
+        {/*** Lista de Guias ***/}
         <article className="container__list_guides">
           <h2 className="container__list_guides__title">Lista de guías</h2>
           <div className="guide_data__wrap">
@@ -182,7 +189,7 @@ const Home = () => {
                         id="initialState"
                         className="form__selector__options"
                         defaultValue="pending"
-                        onChange={(e) => setInitialState(initialStateObj[e.target.value as keyof typeof initialStateObj])}
+                        onChange={(e) => dispatch(updateGuideStatus(initialStateObj[e.target.value as keyof typeof initialStateObj]))}
                       >
                         <option value="pending">Pendiente</option>
                         <option value="in_transit">En tránsito</option>
