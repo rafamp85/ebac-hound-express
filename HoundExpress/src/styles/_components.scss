@@ -230,6 +230,12 @@
   cursor: pointer;
   justify-self: center;
   margin: 0 0 1.25rem;
+
+  &[disabled] {
+    background-color: $lightColor;
+    color: $darkColor;
+    cursor: not-allowed;
+  }
 }
 
 .edit-btn {
