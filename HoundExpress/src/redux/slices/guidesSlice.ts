@@ -2,8 +2,13 @@ import {PENDING} from "../../interfaces/Status.ts";
 import {createSlice} from "@reduxjs/toolkit";
 
 
-const initialState: { guides: number; status: string } = {
-  guides: 0,
+const initialState: { guides: any[]; guideNumber: number; origin: string; destination: string; recipient: string; date: string; status: string } = {
+  guides: [],
+  guideNumber: 0,
+  origin: '',
+  destination: '',
+  recipient: '',
+  date: '',
   status: PENDING,
 }
 
@@ -12,7 +17,23 @@ const guidesSlice = createSlice({
   initialState,
   reducers: {
     addGuide: (state, action) => {
-      state.guides = action.payload;
+      state.guides = [...state.guides, action.payload];
+      state.guideNumber = state.guides.length;
+    },
+    updateGuideNumber: (state, action) => {
+      state.guideNumber = action.payload;
+    },
+    updateOrigin: (state, action) => {
+      state.origin = action.payload;
+    },
+    updateDestination: (state, action) => {
+      state.destination = action.payload;
+    },
+    updateRecipient: (state, action) => {
+      state.recipient = action.payload;
+    },
+    updateDate: (state, action) => {
+      state.date = action.payload;
     },
     updateGuideStatus: (state, action) => {
       state.status = action.payload;
@@ -20,5 +41,5 @@ const guidesSlice = createSlice({
   }
 });
 
-export const {addGuide, updateGuideStatus} = guidesSlice.actions;
+export const {addGuide, updateGuideNumber, updateOrigin, updateDestination, updateRecipient, updateDate, updateGuideStatus} = guidesSlice.actions;
 export default guidesSlice.reducer;

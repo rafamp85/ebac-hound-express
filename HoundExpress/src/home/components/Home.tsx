@@ -1,6 +1,14 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {useDispatch, useSelector} from "react-redux";
-import {addGuide, updateGuideStatus} from "../../redux/slices/guidesSlice.ts";
+import {
+  addGuide,
+  updateGuideNumber,
+  updateGuideStatus,
+  updateOrigin,
+  updateDestination,
+  updateRecipient,
+  updateDate
+} from "../../redux/slices/guidesSlice.ts";
 
 const Home = () => {
 
@@ -12,17 +20,12 @@ const Home = () => {
 
   const dispatch = useDispatch();
   const guides = useSelector((state: any) => state.guides.guides);
+  const guideNumber = useSelector((state: any) => state.guides.guideNumber);
+  const guideOrigin = useSelector((state: any) => state.guides.origin);
+  const guideDestination = useSelector((state: any) => state.guides.destination);
+  const guideDate = useSelector((state: any) => state.guides.date);
   const initialState = useSelector((state: any) => state.guides.status);
   const [isEditing, setIsEditing] = useState<boolean>(false);
-
-  const [origin, setOrigin] = useState<string>('');
-  const [destination, setDestination] = useState<string>('');
-  const [recipient, setRecipient] = useState<string>('');
-  const [date, setDate] = useState<string>('');
-
-  useEffect(() => {
-    dispatch(addGuide(guides > 0 ? (initialState === 'Entregado' ? 0 : 1) : 0));
-  }, [dispatch, initialState]);
 
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -36,12 +39,23 @@ const Home = () => {
     const initialState = initialStateObj[formData.get('initialState') as keyof typeof initialStateObj];
     
     if (guideNumber && origin && destination && recipient && date && initialState) {
-      dispatch(addGuide(guideNumber));
-      setOrigin(String(origin));
-      setDestination(String(destination));
-      setRecipient(String(recipient));
-      setDate(String(date));
+      dispatch(updateOrigin(String(origin)));
+      dispatch(updateDestination(String(destination)));
+      dispatch(updateRecipient(String(recipient)));
+      dispatch(updateDate(String(date)));
+      dispatch(updateGuideNumber(guideNumber));
       dispatch(updateGuideStatus(initialState));
+
+      const guide = {
+        guideNumber,
+        origin,
+        destination,
+        recipient,
+        date,
+        status: initialState
+      };
+
+      dispatch(addGuide(guide));
     }
 
     // Clear the form
@@ -142,7 +156,7 @@ const Home = () => {
               <tr>
                 <th>Número total de guías activas</th>
                 <td id="active__total__guides">
-                  {guides > 0 ? (initialState === 'Entregado' ? 0 : 1) : 0}
+                  {guideNumber > 0 ? (initialState === 'Entregado' ? 0 : 1) : 0}
                 </td>
               </tr>
               <tr>
@@ -178,13 +192,14 @@ const Home = () => {
               </tr>
             </thead>
             <tbody>
-              {guides > 0 && (
+              {guides.length > 0 && (
                 <>
-                  <tr>
-                    <td>{guides}</td>
-                    <td>{recipient}</td>
-                    <td>{isEditing ? 
-                      <select
+                  {guides.map((guide: any, index: number) => (
+                    <tr key={index}>
+                      <td>{guide.guideNumber}</td>
+                      <td>{guide.recipient}</td>
+                      <td>{isEditing ?
+                        <select
                         name="initialState"
                         id="initialState"
                         className="form__selector__options"
@@ -196,9 +211,9 @@ const Home = () => {
                         <option value="delivered">Entregado</option>
                       </select> : initialState}
                     </td>
-                    <td>{origin}</td>
-                    <td>{destination}</td>
-                    <td>{date}</td>
+                    <td>{guideOrigin}</td>
+                    <td>{guideDestination}</td>
+                    <td>{guideDate}</td>
                     <td>
                       <button 
                         type="button" 
@@ -209,6 +224,7 @@ const Home = () => {
                       </button>
                     </td>
                   </tr>
+                  ))}
                 </>
               )}
             </tbody>
